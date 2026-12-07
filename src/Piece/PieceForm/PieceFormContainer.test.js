@@ -136,6 +136,11 @@ const defaultProps = {
   paneTitle: 'Piece form',
 };
 
+const latePieceInitialValues = {
+  ...defaultProps.initialValues,
+  receivingStatus: PIECE_STATUS.late,
+};
+
 const queryClient = new QueryClient();
 const wrapper = ({ children }) => (
   <QueryClientProvider client={queryClient}>
@@ -276,7 +281,7 @@ describe('PieceFormContainer', () => {
   it('should handle "Send claim" action with claiming integration', async () => {
     kyMock.get.mockReturnValueOnce({ json: () => Promise.resolve({ configs: [{ value: 'val' }] }) });
 
-    renderPieceFormContainer();
+    renderPieceFormContainer({ initialValues: latePieceInitialValues });
 
     await userEvent.click(await screen.findByTestId('dropdown-trigger-button'));
     await userEvent.click(screen.getByTestId('send-claim-button'));
@@ -299,7 +304,7 @@ describe('PieceFormContainer', () => {
   });
 
   it('should handle "Send claim" action without claiming integration', async () => {
-    renderPieceFormContainer();
+    renderPieceFormContainer({ initialValues: latePieceInitialValues });
 
     await userEvent.click(await screen.findByTestId('dropdown-trigger-button'));
     await userEvent.click(screen.getByTestId('send-claim-button'));
